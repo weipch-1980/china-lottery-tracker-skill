@@ -1,0 +1,34 @@
+{
+  "game": "dlt",
+  "issue": "26089",
+  "draw_date": "2026-08-10",
+  "zone1": [3, 9, 14, 24, 31],
+  "zone2": [4, 11],
+  "sales_yuan": 0,
+  "pool_after_yuan": 860000000,
+  "rule_state": {
+    "boosted_fixed_prizes": true
+  },
+  "prizes": [
+    {
+      "tier": "1",
+      "base_amount_yuan": 5000000,
+      "additional_amount_yuan": 4000000,
+      "winner_count": 3,
+      "exact": true
+    },
+    {
+      "tier": "2",
+      "base_amount_yuan": 120000,
+      "additional_amount_yuan": 96000,
+      "winner_count": 80,
+      "exact": true
+    },
+    {"tier": "3", "base_amount_yuan": 6666, "exact": true},
+    {"tier": "4", "base_amount_yuan": 380, "exact": true},
+    {"tier": "5", "base_amount_yuan": 200, "exact": true},
+    {"tier": "6", "base_amount_yuan": 18, "exact": true},
+    {"tier": "7", "base_amount_yuan": 7, "exact": true}
+  ],
+  "source_url": "https://www.lottery.gov.cn/dlt/"
+}

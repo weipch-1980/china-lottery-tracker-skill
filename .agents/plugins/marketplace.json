@@ -1,0 +1,21 @@
+{
+  "name": "weipch-lottery-tools",
+  "interface": {
+    "displayName": "Wei Pengcheng Lottery Tools"
+  },
+  "plugins": [
+    {
+      "name": "china-lottery-tracker",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/weipch-1980/china-lottery-tracker-skill.git",
+        "ref": "main"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

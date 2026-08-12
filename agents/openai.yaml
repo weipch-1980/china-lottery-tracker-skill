@@ -1,0 +1,4 @@
+interface:
+  display_name: "中国彩票兑奖与周报"
+  short_description: "核对双色球/大乐透、独立存档并生成周报"
+  default_prompt: "录入本期实际投注，核对官方开奖并兑奖，更新独立数据库，然后生成下一期 5 组非预测性随机分散号码。"

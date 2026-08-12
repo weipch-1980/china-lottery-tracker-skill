@@ -1,0 +1,37 @@
+{
+  "name": "china-lottery-tracker",
+  "version": "1.0.0",
+  "description": "Track real 双色球 and 超级大乐透 tickets in a separate local archive, verify official draw results, settle prizes, prepare weekly reports, and generate five explicitly non-predictive diversified combinations.",
+  "author": {
+    "name": "wei pengcheng",
+    "url": "https://github.com/weipch-1980"
+  },
+  "homepage": "https://github.com/weipch-1980/china-lottery-tracker-skill",
+  "repository": "https://github.com/weipch-1980/china-lottery-tracker-skill",
+  "license": "MIT",
+  "keywords": [
+    "lottery-tracker",
+    "ssq",
+    "dlt",
+    "sqlite",
+    "weekly-report"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "中国彩票兑奖与周报",
+    "shortDescription": "核对双色球和大乐透、独立存档并生成周报",
+    "longDescription": "本地优先记录实际投注，按官方开奖核对双色球和超级大乐透奖级，区分已核验与待核定金额，生成周报、备份和下一期五组非预测性随机分散号码。",
+    "developerName": "wei pengcheng",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/weipch-1980/china-lottery-tracker-skill",
+    "defaultPrompt": [
+      "录入我上传的双色球或大乐透彩票，核对官方开奖并完成兑奖。",
+      "汇总本周双色球和大乐透的投入、已核验奖金、待核定金额与净额。",
+      "根据历史记录生成下一期五组非预测性随机分散号码，并与真实投注分开保存。"
+    ]
+  }
+}

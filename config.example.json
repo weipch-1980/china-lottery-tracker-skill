@@ -1,0 +1,7 @@
+{
+  "timezone": "Asia/Shanghai",
+  "currency": "CNY",
+  "weekly_report_week_start": "Monday",
+  "recommendation_count": 5,
+  "responsible_budget_yuan_per_week": null
+}

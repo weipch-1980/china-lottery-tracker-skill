@@ -1,0 +1,71 @@
+name: Bootstrap Publish v1.0.0
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".bootstrap/**"
+      - ".github/workflows/bootstrap-publish.yml"
+
+permissions:
+  actions: write
+  contents: write
+
+jobs:
+  publish:
+    if: github.repository == 'weipch-1980/china-lottery-tracker-skill'
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Restore remaining source files
+        run: |
+          cat .bootstrap/payload.b64.part* | base64 --decode > /tmp/china-lottery-bootstrap-payload.zip
+          printf '%s  %s\n' 'bf1ad2a7f6b4790354a640b1770495b2e6b843a258ed6bde94d62e45e16d5d97' '/tmp/china-lottery-bootstrap-payload.zip' | sha256sum -c -
+          python -m zipfile -e /tmp/china-lottery-bootstrap-payload.zip .
+          rm -rf .bootstrap
+          rm -f .github/workflows/bootstrap-publish.yml
+      - name: Validate source and release package
+        run: |
+          python -m unittest discover -s tests -v
+          python scripts/build_release.py
+          python -m zipfile -t dist/*.zip
+          cd dist
+          sha256sum -c *.sha256
+      - name: Publish complete source
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No publication changes were produced."
+            exit 1
+          fi
+          git commit -m "Publish China Lottery Tracker Plugin v1.0.0"
+          git push origin HEAD:main
+      - name: Create v1.0.0 tag
+        run: |
+          git tag -a v1.0.0 -m "China Lottery Tracker Plugin v1.0.0"
+          git push origin v1.0.0
+      - name: Dispatch final validation and release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          dispatch() {
+            workflow="$1"
+            ref="$2"
+            for attempt in 1 2 3 4 5; do
+              if gh workflow run "$workflow" --ref "$ref"; then
+                return 0
+              fi
+              sleep 3
+            done
+            return 1
+          }
+          dispatch ci.yml main
+          dispatch release.yml v1.0.0

@@ -1,0 +1,21 @@
+{
+  "game": "dlt",
+  "issue": "26089",
+  "purchase_date": "2026-08-10",
+  "ticket_ref": "DLT-26089-001",
+  "multiplier": 1,
+  "additional": true,
+  "bets": [
+    {
+      "front": [3, 9, 14, 22, 31],
+      "back": [4, 11]
+    },
+    {
+      "front_dan": [5, 16],
+      "front_tuo": [8, 19, 26, 33],
+      "back_dan": [3],
+      "back_tuo": [7, 12]
+    }
+  ],
+  "source_note": "示例：第二行为前后区胆拖"
+}

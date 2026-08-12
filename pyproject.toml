@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "china-lottery-longterm-tracker"
+version = "1.0.0"
+description = "双色球与超级大乐透长期投注记录、官方兑奖核对、周报和非预测性组合分散工具"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {file = "LICENSE.txt"}
+authors = [{name = "wei pengcheng"}]
+dependencies = []
+keywords = ["agent-skill", "codex", "lottery-tracker", "sqlite", "ssq", "dlt"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+]
+
+[project.urls]
+Homepage = "https://github.com/weipch-1980/china-lottery-tracker-skill"
+Repository = "https://github.com/weipch-1980/china-lottery-tracker-skill"
+Issues = "https://github.com/weipch-1980/china-lottery-tracker-skill/issues"
+
+[project.scripts]
+lottery-tracker = "lottery_tracker.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["lottery_tracker*"]

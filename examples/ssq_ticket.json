@@ -1,0 +1,19 @@
+{
+  "game": "ssq",
+  "issue": "2026089",
+  "purchase_date": "2026-08-09",
+  "ticket_ref": "SSQ-2026089-001",
+  "multiplier": 1,
+  "additional": false,
+  "bets": [
+    {
+      "red": [1, 7, 12, 18, 25, 31],
+      "blue": [9]
+    },
+    {
+      "red": [2, 8, 13, 19, 24, 28, 33],
+      "blue": [6]
+    }
+  ],
+  "source_note": "示例：第二行是7红1蓝复式"
+}
